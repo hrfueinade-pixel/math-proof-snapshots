@@ -1,0 +1,202 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Exact finite cases of the Berger--Mani\\sum-intersection conjecture}
+\author{Anonymous research draft}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a positive integer \(n\), a family of subsets of \([n]\) is
+sum-intersecting if the intersection of any two members contains
+\(a,b,a+b\), where equal summands are allowed. Berger and Mani conjectured
+that such a family contains at most \(2^{n-2}\) sets for \(n\geq2\).
+We establish the conjectured optimum for \(n=14,15,16\) by giving
+nonnegative integer certificates for their Fourier linear programming
+bound. The certificates are checked by exact integer arithmetic, independent
+of the numerical optimization used to find them. All three results are additionally formalized end to end in Lean 4.
+\end{abstract}
+
+\section{Introduction}
+Write \([n]=\{1,\ldots,n\}\). A subset of \([n]\) is sum-free if it
+contains no \(a,b,c\) with \(a+b=c\); here \(a=b\) is permitted.
+A family \(\mathcal F\subseteq\mathcal P([n])\) is sum-intersecting
+if no intersection of two members is sum-free.\footnote{We allow the
+two members to be equal. Allowing only distinct members does not
+change the optimum in any of the three cases considered: if a family
+has a nonsum-intersecting member with itself, it cannot have a second
+member satisfying the distinct-member condition.}
+Let \(M(n)\) be the maximum cardinality of a sum-intersecting family.
+The family of all subsets containing both 1 and 2 is sum-intersecting,
+so \(M(n)\geq 2^{n-2}\) for \(n\geq2\).
+Berger and Mani \cite{BM} conjectured equality for all \(n\geq2\) and
+obtained the general upper bound \(0.32\,2^n\).
+We prove the following finite cases.
+\begin{theorem}\label{thm:main}
+\(M(14)=4096\), \(M(15)=8192\), and \(M(16)=16384\).
+\end{theorem}
+
+The argument uses a special case of the Fourier bound developed in
+\cite[Proposition~2.3]{BM}. The new objects in this note are explicit,
+exactly verified certificates at the three indicated dimensions, rather
+than a new proof of the general Fourier bound. The general conjecture
+remains unresolved.
+
+\section{An integer certificate}
+Identify subsets of \([n]\) with the additive group \(G=\mathbb F_2^n\)
+and put \(N=2^n\). Addition in \(G\) corresponds to symmetric difference.
+Call a vector \(d\in G\) admissible if the complement of its support is
+sum-free. Equivalently, its support meets every triple
+\(\{a,b,a+b\}\subseteq[n]\), including the pair \(\{a,2a\}\) when
+\(a=b\). For any admissible \(d\) and sum-intersecting \(\mathcal F\),
+\begin{equation}
+  \mathbf 1_{\mathcal F}(x)\mathbf 1_{\mathcal F}(x+d)=0
+  \quad\text{for every }x\in G. \label{eq:vanish}
+\end{equation}
+Indeed, the common support of \(x\) and \(x+d\) is contained in the
+sum-free complement of \(d\).
+
+\begin{lemma}\label{lem:cert}
+Let \(w_d\) be nonnegative integers supported on admissible vectors.
+For \(s\in G\), define
+\[
+ W=\sum_d w_d>0,\qquad
+ \lambda_s=\sum_d w_d(-1)^{s\cdot d}.
+\]
+If \(\lambda_s\geq -K\) for every \(s\ne0\), where \(K\geq0\), then
+\[
+ M(n)\ \leq\ \left\lfloor\frac{NK}{W+K}\right\rfloor .
+\]
+\end{lemma}
+\begin{proof}
+For an indicator \(f=\mathbf 1_\mathcal F\), set \(m=\sum_x f(x)\)
+and use the unnormalized Walsh transform
+\(F(s)=\sum_x f(x)(-1)^{s\cdot x}\). Orthogonality of the characters
+gives \(\sum_s F(s)^2=N m\) and \(F(0)=m\).
+For each \(d\), the transform of \(x\mapsto f(x+d)\) is
+\((-1)^{s\cdot d} F(s)\). Bilinear Parseval and \eqref{eq:vanish}
+therefore give
+\[
+ \sum_s\lambda_s F(s)^2
+ =N\sum_{x,d}w_d f(x) f(x+d)=0.
+\]
+Separating \(s=0\) and using \(\lambda_0=W\) yields
+\[
+ 0\geq Wm^2-K(Nm-m^2).
+\]
+For \(m>0\) division by \(m\) gives the bound, using that \(m\) is an
+integer; \(m=0\) satisfies the same bound directly.
+\end{proof}
+
+\section{Certificates for the three dimensions}
+Each certificate is supplied as a text file of pairs \texttt{mask:weight}.
+Bit \(i-1\) represents the element \(i\). The files contain all
+nonzero weights; omitted weights are zero. Table~\ref{tab:cert}
+summarizes their verified numerical invariants.
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+\(n\)&support size&\(W\)&\(K\)&\(\lfloor NK/(W+K)\rfloor\)\\
+\midrule
+14&108&3,000,004&1,000,008&4,096\\
+15&1,400&10,000,000,003&3,333,333,349&8,192\\
+16&1,954&9,999,999,998&3,333,333,360&16,384\\
+\bottomrule
+\end{tabular}
+\caption{Exact integer certificate invariants. Here \(K=-\min_s\lambda_s\).}
+\label{tab:cert}
+\end{table}
+
+The upper bounds in the last column follow from Lemma~\ref{lem:cert}.
+The family \(\{S\subseteq[n]:1,2\in S\}\) attains each bound, proving
+Theorem~\ref{thm:main}. Notice that the integer floor is essential:
+the rounded certificates do not claim the stronger real-valued
+inequality \(K\leq W/3\).
+
+\subsection{Finding the certificates}
+One can seek weights \(w\geq0\) supported on the admissible shifts,
+normalized by \(\sum_d w_d=1\), to maximize the minimum character
+value. The ideal target is \(-1/3\). To see why this is a natural
+boundary, consider any \(i\) with \(2i\leq n\). For admissible \(d\)
+the pair of bits at \(i,2i\) is not \(00\). Consequently
+\[
+ (-1)^{d_i}+(-1)^{d_{2i}}+(-1)^{d_i+d_{2i}}=-1.
+\]
+A normalized certificate with all nonzero character values at least
+\(-1/3\) must have equality at the three corresponding frequencies.
+These equations can be included from the start in a feasibility
+program. In dimension 16 they give twenty distinct forced rows.
+We used linear programming and, for the larger cases, generated
+constraints from the most violated Walsh values of intermediate
+solutions. Integer rounding at high precision provided the weights
+in Table~\ref{tab:cert}. Neither the numerical optimizer nor the
+optimality of its floating-point output is used in the proof.
+
+\subsection{Independent reproduction}
+The accompanying \texttt{verify.py} uses only the Python standard
+library. It checks that each positive shift intersects every
+sum triple, builds the integer-valued shift array, and computes its
+Walsh transform by the butterfly recursion
+\[
+ (a,b)\longmapsto (a+b,a-b).
+\]
+This recursion is the character transform because the two choices of
+each additional bit contribute the sum and difference, respectively.
+As a cross-check, the script has a direct mode that evaluates all
+signed sums without using the butterfly recursion. The verifier checks
+the integer values of \(W\) and \(K\), and the strict certificate inequality
+\(NK<(2^{n-2}+1)(W+K)\), which proves the claimed upper bound.
+The expected values are in Table~\ref{tab:cert}. No solver,
+network access, or floating-point arithmetic is needed for verification.
+
+\section{Lean formalization}
+The supplemental Lean files for \(n=14,15,16\) prove the exact maximum
+for arbitrary Boolean indicators representing families on the
+respective cubes. They define the sum-intersection condition in
+terms of the actual membership bits, prove that each certified
+shift makes the overlap zero, and use an integer-valued recursive
+Walsh transform. The general bilinear Parseval identity and
+translation identity are proved inductively in the dimension.
+The formal proofs then combine the weighted energy identity, exact
+spectral inequalities, and the matching family defined by requiring
+bits 1 and 2.
+
+All three full theorems were checked with Lean 4.19.0. Finite numerical
+certificate checks and some finite cardinality computations use
+\texttt{native\_decide}, which relies on Lean's compiled evaluation
+(\texttt{Lean.ofReduceBool}); the algebraic identities are proved
+using ordinary Lean theorem checking. No \texttt{sorry}, admitted
+lemmas, or additional mathematical axioms are used.
+The printed axiom dependencies of the three exact-maximality
+theorems are \texttt{propext}, \texttt{Quot.sound}, and
+\texttt{Lean.ofReduceBool}. The Python certificate independently verifies all three dimensions.
+
+\section{Scope and further work}
+The result verifies three finite instances, not the general
+sum-intersection conjecture. A useful next question is whether the
+forced spectral equalities and the support constraint on admissible shifts
+lead to a uniform construction, or to a structural obstruction for
+nonnegative weight certificates. Merely extending the number of
+finite cases is not a substitute for resolving that question.
+
+\paragraph{Draft status and disclosure.}
+This is a private research draft. AI systems assisted with theorem
+exploration, computational certificate discovery, code, formalization,
+and manuscript preparation. The contents require independent
+mathematical and bibliographic review before submission. No claim of
+priority or human authorship is made in this draft; author and
+acknowledgment details are deliberately omitted.
+
+\begin{thebibliography}{9}
+\bibitem{BM}
+A.~Berger and N.~Mani,
+\emph{On sum-intersecting families of positive integers},
+arXiv:2304.14167 (2023);
+\href{https://arxiv.org/abs/2304.14167}{arXiv:2304.14167}.
+\end{thebibliography}
+\end{document}
