@@ -8,4 +8,4 @@ Research draft, not a peer-reviewed publication.
 - Independent integer certificate verifier: `python3 verify.py`; optional slower cross-check: `python3 verify.py --direct`
 - Run separately: `lean SumIntersecting14.lean`, `lean SumIntersecting15.lean`, `lean SumIntersecting16.lean`. Lean 4.19.0 is pinned in `lean-toolchain`; the n=16 file may take several minutes.
 
-No external review or priority claim. The general conjecture is open. AI assistance is disclosed in the manuscript.
+No external review or priority claim. The results here do not settle the general conjecture; consult the latest literature for its current status. AI assistance is disclosed in the manuscript.

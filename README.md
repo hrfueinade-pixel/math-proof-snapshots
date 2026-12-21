@@ -1,19 +1,59 @@
-# Math proof snapshots
+# Math Proof Snapshots
 
-Curated mathematical research drafts and reproducible proof materials. Each contribution states its scope, verification method, and limitations. The private working collection and its history are not included.
+A curated collection of AI-assisted mathematical research: explicit theorem statements, readable proofs, Lean 4.19.0 formalizations, and reproducible computational certificates in combinatorics, graph theory, impartial games, and quantitative group testing.
 
-## Research drafts
+**[Browse the results](#research-index) · [Reproduce a result](REPRODUCING.md) · [Review and release standards](CONTRIBUTING.md)**
 
-- [Exact finite cases of the Berger–Mani sum-intersection conjecture](sum-intersection/README.md): exact maxima at 14, 15 and 16 elements; complete Lean-checked proofs and independent integer certificate verification.
+## Research index
 
-- [Small-member restrictions for sum-intersection](sum-intersection/structural-anchors/README.md): written all-size restrictions and exact finite verifiers, not the full conjecture.
-- [Prime-square tilings of symmetric and monotone-path shapes](prime-square/README.md): written general proofs for two shape families; partial Lean formalization.
-- [Nine-test pooled testing, exact 432](qgt-nine-tests-432/README.md): Lean lower bound and independently checked computer-assisted upper bound.
-- [Burning alternating-gap rakes](alternating-gap-rakes/README.md): a full Lean theorem for the specified tree family.
-- [Uniform i-Mark convergence, subtraction 1](imark-universal/README.md): arbitrary finite nonempty divisor sets; Lean-verified.
-- [Uniform i-Mark convergence, coprime strides](imark-coprime-stride/README.md): Lean-verified, conditional on stride coprimality.
-- [Uniform i-Mark convergence, subtract 2/divide 2 or 3](imark-223/README.md): Lean-verified bounded reset.
-- [Two-fold toroidal line covers](toroidal-ku-uniform/README.md): exact minimum for sizes divisible by three, fully Lean-verified for the stated problem.
-- [McKay quartic extremizers, seven vertices and triples](mckay-seven/README.md): exact special case, written proof plus checked finite and algebraic ingredients.
+Each row links to the full statement, source, and limitations. Verification labels refer to the stated result, not the surrounding open conjecture.
 
-Research snapshots are AI-assisted and distinguish mathematical proofs from partial verification or computational certificates. General conjectures remain open unless a contribution expressly states otherwise. No priority or peer-review claim is made.
+### Extremal combinatorics and geometry
+
+| Result | Scope | Verification |
+| --- | --- | --- |
+| [Berger–Mani sum-intersection families](sum-intersection/README.md) | Exact maxima 4,096, 8,192 and 16,384 for n = 14, 15 and 16 | **Lean + native computation**; independent integer verifier |
+| [Small-member restrictions for sum-intersection](sum-intersection/structural-anchors/README.md) | All-size restrictions on small anchors | **Written + finite checks** |
+| [Prime-square polyomino tilings](prime-square/README.md) | Symmetric and monotone-path tile families | **Written + Lean components** |
+| [Two-fold toroidal line covers](toroidal-ku-uniform/README.md) | Exact minimum 2k + 2 for positive multiples of three | **Lean** |
+| [McKay quartic extremizers](mckay-seven/README.md) | Exact seven-vertex, three-element case | **Written + Lean components**; exact integer verifier |
+
+### Quantitative group testing
+
+| Result | Scope | Verification |
+| --- | --- | --- |
+| [Nine adaptive tests with a nine-item shore](qgt-nine-tests-432/README.md) | Exact maximum 432 items in the other group | **Mixed**: Lean construction, computer-assisted exclusion of 433 |
+
+### Graph theory and impartial games
+
+| Result | Scope | Verification |
+| --- | --- | --- |
+| [Burning alternating-gap rakes](alternating-gap-rakes/README.md) | Burning upper bound for equal-height rakes with alternating gaps 1 and 2 | **Lean** |
+| [Uniform i-Mark convergence: subtract 1](imark-universal/README.md) | Arbitrary finite nonempty divisor sets | **Lean** |
+| [Uniform i-Mark convergence: coprime stride](imark-coprime-stride/README.md) | Coprime subtraction stride and divisor sets | **Lean** |
+| [Uniform i-Mark convergence: subtract 2, divide 2 or 3](imark-223/README.md) | Uniform 35-position reset bound | **Lean** |
+
+### Verification labels
+
+- **Lean:** the stated theorem is checked in Lean with only standard axioms.
+- **Lean + native computation:** the stated theorem is checked in Lean using finite `native_decide` computations; the README identifies the trust boundary.
+- **Mixed:** different parts of the claim have different verification methods, as identified in the row.
+- **Written + Lean components:** a written proof with formally verified supporting statements, not an end-to-end formalization.
+- **Written + finite checks:** mathematical arguments with executable checks of finite ingredients, not an end-to-end formal proof.
+
+## Quick start
+
+From the repository root:
+
+```sh
+sh verify.sh docs   # Check the catalog and local documentation links.
+sh verify.sh quick  # Also replay the selected small computational checks.
+```
+
+See [REPRODUCING.md](REPRODUCING.md) for dependencies, full verification commands, and what each check establishes. The quick check is not a substitute for a full proof replay.
+
+## Review and citation
+
+These are research snapshots, not peer-reviewed papers. Each records its mathematical scope and verification method. No priority claim is made. The repository does not claim to settle a general conjecture unless expressly stated in the corresponding contribution; consult the latest literature for current status.
+
+To cite a result, use its contribution title, the exact Git commit, and the corresponding permanent file link. Bug reports and mathematical corrections are welcome; see [review standards](CONTRIBUTING.md).

@@ -1,0 +1,51 @@
+# Reproducing the mathematical results
+
+Start with the [research index](README.md). Follow the linked contribution README for its theorem, exact scope, source, and trust boundary. Commands below assume a fresh checkout of the commit being reviewed.
+
+## Requirements
+
+- Python 3.10 or later (standard library only for the quick checks).
+- Node.js 18 or later (for the exact JavaScript verifiers).
+- Lean 4.19.0, installed through elan or an equivalent pinned toolchain. Put its executable on PATH.
+- A POSIX shell and Bash for the existing Lean replay scripts.
+- A C++17 compiler (g++) for the full pooled-testing recomputation only.
+- Network access and Mathlib v4.19.0 for the two Mathlib-based contributions. Their Lake configuration pins the Mathlib version; a fresh `lake update` downloads dependencies. They are not claimed to be hermetic/offline builds.
+
+## Repository checks
+
+```sh
+sh verify.sh docs
+sh verify.sh quick
+sh verify.sh lean
+```
+
+- **docs** checks the index and relative file links in the root and contribution README files. It does not check mathematical statements.
+- **quick** adds the small independent computational checks. In pooled testing, it checks the winning strategy and saved upper-bound verdicts, but **does not independently recompute the exclusions of 433**.
+- **lean** runs the standalone Lean proof replays, including the finite certificates that use native computation. It does not run Mathlib-dependent proofs or the full C++ pooled-testing search. These have separate instructions below.
+
+All three modes fail if a required command fails. The Lean mode can take several minutes or longer; it requires Lean 4.19.0 on PATH. The quick checks use Python assertions; do not disable them.
+
+## Individual verification commands
+
+Run these commands from the repository root, in separate shells or as written with subshells:
+
+| Contribution | Reproduction command |
+| --- | --- |
+| [Sum-intersection, finite maxima](sum-intersection/README.md) | `(cd sum-intersection && python3 verify.py && lean SumIntersecting14.lean && lean SumIntersecting15.lean && lean SumIntersecting16.lean)` |
+| [Sum-intersection, anchor restrictions](sum-intersection/structural-anchors/README.md) | `(cd sum-intersection/structural-anchors && node five-anchor-check.js && node three-intersection-check.js)` |
+| [Prime-square tilings](prime-square/README.md) | Follow the pinned Mathlib setup and four Lean commands in the linked README. |
+| [QGT construction](qgt-nine-tests-432/lean/README.md) | `(cd qgt-nine-tests-432/lean && sh verify.sh)` |
+| [QGT upper-bound ingredients](qgt-nine-tests-432/upper-lean/CAPACITY.md) | `(cd qgt-nine-tests-432/upper-lean && bash verify-capacity.sh)` |
+| [QGT upper-bound full recomputation](qgt-nine-tests-432/proof/README.md) | `(cd qgt-nine-tests-432 && python3 proof/replay.py --full)` |
+| [Alternating-gap rakes](alternating-gap-rakes/README.md) | `(cd alternating-gap-rakes && sh verify.sh)` |
+| [i-Mark, subtract 1](imark-universal/README.md) | `(cd imark-universal && sh verify.sh)` |
+| [i-Mark, coprime stride](imark-coprime-stride/README.md) | `(cd imark-coprime-stride && sh verify.sh)` |
+| [i-Mark, subtract 2 / divide 2 or 3](imark-223/README.md) | `(cd imark-223 && sh verify.sh)` |
+| [Toroidal line covers](toroidal-ku-uniform/README.md) | `(cd toroidal-ku-uniform && sh verify.sh)` |
+| [McKay extremizers](mckay-seven/README.md) | `(cd mckay-seven && node verify.js)`; follow the linked Mathlib setup for supplementary Lean proofs. |
+
+The standalone test of the three i-Mark modules uses their shared source layout in this repository. Keep the directory structure intact.
+
+## Interpreting results
+
+A green verification script confirms its advertised scope only. A saved log check is not an independent recomputation, a finite check is not a proof for unbounded parameters, and a checked Lean lemma does not formalize an entire written argument. The individual READMEs identify which trust boundary applies. When reporting a result, record the commit, command, tool versions, and exact theorem or certificate checked.

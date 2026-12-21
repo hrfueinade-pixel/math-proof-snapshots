@@ -11,12 +11,12 @@ The work is AI-assisted. No peer-review or priority claim is made.
 
 ## Reproduce
 
-Run from the repository root:
+Run from the math-proof-snapshots repository root:
 
 ```sh
-python3 proof/replay.py          # replay the strategy and inspect saved results
-python3 proof/replay.py --full   # independently recompute the exclusions; requires g++ and several minutes
-cd lean && sh verify.sh         # recheck the positive theorem with pinned Lean 4.19.0
+(cd qgt-nine-tests-432 && python3 proof/replay.py)         # replay the strategy and inspect saved results
+(cd qgt-nine-tests-432 && python3 proof/replay.py --full)  # recompute the exclusions; requires g++
+(cd qgt-nine-tests-432/lean && sh verify.sh)               # recheck the positive theorem
 ```
 
 The quick Python check does not recompute the 433 exclusions. The full run builds the C++17 search, checks the small rectangle bounds used by the search, and repeats the 48 opening verdicts. No private input or external data download is required by the replay.
@@ -28,6 +28,6 @@ The quick Python check does not recompute the 433 exclusions. The full run build
 
 ## Additional independently checked Lean lemmas
 
-The [upper-lean directory](upper-lean/CAPACITY.md) contains generic strategy transport, normalization and area-rejection lemmas, checked using Lean 4.19.0. Run `cd upper-lean && bash verify-capacity.sh`. These lemmas support the mathematical justification of the search but do **not** certify the full upper exclusion.
+The [upper-lean directory](upper-lean/CAPACITY.md) contains generic strategy transport, normalization and area-rejection lemmas, checked using Lean 4.19.0. From the repository root, run `(cd qgt-nine-tests-432/upper-lean && bash verify-capacity.sh)`. These lemmas support the mathematical justification of the search but do **not** certify the full upper exclusion.
 
-The anonymous [manuscript source](paper.tex) and [independent replay evidence](audit/upper.log) provide more detail. The full rejection checker was independently recomputed in December 2026; all 48 openings were rejected, and undefined-behavior sanitization reported no diagnostic. `python3 audit/verify-openings.py` checks coverage and hash of the saved log only.
+The anonymous [manuscript source](paper.tex) and [independent replay evidence](audit/upper.log) provide more detail. The full rejection checker was independently recomputed in December 2026; all 48 openings were rejected, and undefined-behavior sanitization reported no diagnostic. `(cd qgt-nine-tests-432 && python3 audit/verify-openings.py)` checks coverage and hash of the saved log only.
