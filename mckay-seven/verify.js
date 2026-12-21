@@ -1,0 +1,11 @@
+const pc=x=>{let n=0;while(x){x&=x-1;n++}return n};
+const T=Array.from({length:128},(_,i)=>i).filter(x=>pc(x)===3),E=Array.from({length:128},(_,i)=>i).filter(x=>pc(x)===2);
+const p=(x,y)=>[3,-2,3,18][pc(x&y)];
+for(let x of T)for(let y of T)if(T.reduce((s,z)=>s+p(x,z)*p(z,y),0)!==30*p(x,y))throw Error("P^2");
+for(let x of T)for(let e of E)if(T.filter(z=>(z&e)===e).reduce((s,z)=>s+p(x,z),0)!==30*Number((x&e)===e))throw Error("PA");
+const mult=(a,b)=>{let c=Array(a.length+b.length-1).fill(0n);a.forEach((x,i)=>b.forEach((y,j)=>c[i+j]+=x*y));return c};
+const P=[11n,-32n,192n,-512n,656n],Q=[3n,-16n,48n],der=p=>p.slice(1).map((x,i)=>x*BigInt(i+1));
+const R=mult(der(P),Q),S=mult(P,der(Q));let D=R.map((x,i)=>x-2n*(S[i]??0n));while(D.at(-1)===0n)D.pop();const goal=mult([-1n,1n],[-4n,19n,19n,56n]).map(x=>64n*x);
+if(D.length!==goal.length||D.some((x,i)=>x!==goal[i]))throw Error("derivative");
+if(3652n*405n>=148n*10000n||36513406n*405n>=148n*100000000n||365403n*405n>=148n*1000000n)throw Error("strict inequality");
+console.log("PASS: 1225 projector identities, 735 incidence identities, exact derivative and strict bounds");

@@ -1,0 +1,28 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'QGTUpper.pullback' does not depend on any axioms
+'QGTUpper.split_one' depends on axioms: [propext]
+'QGTUpper.root_candidates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGTUpper.pad' does not depend on any axioms
+'QGTUpper.complement_answer' depends on axioms: [propext]
+'QGTUpper.exactly48' does not depend on any axioms
+'QGTUpper.canWin_iff' depends on axioms: [propext, Quot.sound]
+'QGTUpper.no2x4in2' depends on axioms: [propext, Quot.sound]
+'QGTUpper.yes2x3in2' depends on axioms: [propext, Quot.sound]
+'QGTUpper.cap2in2' depends on axioms: [propext, Quot.sound]
+'QGTUpper.relabel_child' does not depend on any axioms
+'QGTUpper.joinFibers_bit' does not depend on any axioms
+'QGTUpper.joinFibers_left_inv' does not depend on any axioms
+'QGTUpper.component_child_fibers' depends on axioms: [Quot.sound]
+'QGTUpper.edgeWin_pull' does not depend on any axioms
+'QGTUpper.edgeWin_iff_wins' depends on axioms: [propext, Quot.sound]
+'QGTUpper.rectEdgeBridge' depends on axioms: [propext, Quot.sound]
+'QGTUpper.RectEmbedding.answer_preserved' depends on axioms: [propext]
+'QGTUpper.rectStrategy_congr_active' depends on axioms: [propext, Quot.sound]
+'QGTUpper.rectStrategy_drop_empty' depends on axioms: [propext, Quot.sound]
+'QGTUpper.rectStrategy_flip_some' depends on axioms: [propext, Quot.sound]
+'QGTUpper.rectStrategy_reindex' depends on axioms: [propext, Quot.sound]
+'QGTUpper.edgeWin_list_bound' depends on axioms: [propext, Quot.sound]
+'QGTUpper.rectStrategy_area_bound' depends on axioms: [propext, Quot.sound]
+'QGTUpper.rectStrategy_area_reject' depends on axioms: [propext, Quot.sound]
+'QGTUpper.ActiveExample.mixedExample' depends on axioms: [propext, Quot.sound]
+'QGTUpper.example_reject' depends on axioms: [propext, Quot.sound]

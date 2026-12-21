@@ -1,0 +1,4 @@
+'PrimeSquareGeometry.uniform_x_bar' does not depend on any axioms
+'PrimeSquareGeometry.x_seen_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSquareGeometry.consecutive_diagonals_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSquareGeometry.ordered_monotone_path' depends on axioms: [propext, Classical.choice, Quot.sound]

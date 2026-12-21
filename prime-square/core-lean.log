@@ -1,0 +1,10 @@
+'PrimeSquare.alignedCounts' depends on axioms: [propext, Quot.sound]
+'PrimeSquare.axisAlignment' depends on axioms: [propext, Quot.sound]
+'PrimeSquareOrient.twoTypes' depends on axioms: [propext]
+'PrimeSquareOrient.sameSwapSameProfile' depends on axioms: [propext]
+'PrimeSquareOrient.differentSwapOppositeDet' depends on axioms: [propext]
+'PrimeSquareOrient.fixedProfileTwoTypes' depends on axioms: [propext]
+'PrimeSquareOrient.twoFixedTypesOppositeDet' depends on axioms: [propext]
+'PrimeSquare.matchedAxisAlignment' depends on axioms: [propext, Quot.sound]
+'PrimeSquareOrient.fixedSigns' depends on axioms: [propext]
+'PrimeSquare.rearrangeMarginals' does not depend on any axioms
