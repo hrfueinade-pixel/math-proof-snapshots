@@ -21,6 +21,7 @@ case "$mode" in
     run sum-intersection/structural-anchors node three-intersection-check.js
     run qgt-nine-tests-432 python3 proof/replay.py
     run qgt-nine-tests-432 python3 audit/verify-openings.py
+    run qgt-nine-tests-432/table-verification python3 replay.py --verify-only
     run imark-universal python3 -B -S verify.py
     run imark-coprime-stride python3 -B -S verify.py
     run imark-223 python3 solve.py --check 1000000000000000000

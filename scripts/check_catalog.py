@@ -37,11 +37,12 @@ required = {p / "README.md" for p in ROOT.iterdir()
 required.add(ROOT / "sum-intersection/structural-anchors/README.md")
 for p in sorted(required - catalog):
     errors.append(f"README.md: missing contribution link {p.relative_to(ROOT)}")
-for p in [ROOT / "REPRODUCING.md", ROOT / "CONTRIBUTING.md", *sorted(required)]:
+indexed = {p for p in catalog if p.name == "README.md" and p != INDEX}
+for p in [ROOT / "REPRODUCING.md", ROOT / "CONTRIBUTING.md", *sorted(required | indexed)]:
     if p.is_file():
         list(local_links(p))
     else:
         errors.append(f"missing document {p.relative_to(ROOT)}")
 if errors:
     raise SystemExit("\n".join(errors))
-print(f"Catalog OK: {len(required)} contributions; {len(checked)} local file links checked.")
+print(f"Catalog OK: {len(indexed)} indexed contribution links; {len(checked)} local file links checked.")

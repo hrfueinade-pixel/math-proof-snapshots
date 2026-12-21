@@ -15,6 +15,9 @@ Each row links to the full statement, source, and limitations. Verification labe
 | [Berger–Mani sum-intersection families](sum-intersection/README.md) | Exact maxima 4,096, 8,192 and 16,384 for n = 14, 15 and 16 | **Lean + native computation**; independent integer verifier |
 | [Small-member restrictions for sum-intersection](sum-intersection/structural-anchors/README.md) | All-size restrictions on small anchors | **Written + finite checks** |
 | [Prime-square polyomino tilings](prime-square/README.md) | Symmetric and monotone-path tile families | **Written + Lean components** |
+| [Four singleton parity projections](prime-square/verified-tiling/singleton/README.md) | Odd square tilings with four singleton odd-count projections excluded | **Lean** |
+| [Long-width square-tiling obstruction](prime-square/verified-tiling/long-width/README.md) | Width n−d excluded for odd n > 2d² + 6d | **Lean** |
+| [Finite width n−2 tiling cases](prime-square/verified-tiling/README.md) | Exact exclusions for n = 5, 7 and 9 | **Lean** |
 | [Two-fold toroidal line covers](toroidal-ku-uniform/README.md) | Exact minimum 2k + 2 for positive multiples of three | **Lean** |
 | [McKay quartic extremizers](mckay-seven/README.md) | Exact seven-vertex, three-element case | **Written + Lean components**; exact integer verifier |
 
@@ -23,6 +26,7 @@ Each row links to the full statement, source, and limitations. Verification labe
 | Result | Scope | Verification |
 | --- | --- | --- |
 | [Nine adaptive tests with a nine-item shore](qgt-nine-tests-432/README.md) | Exact maximum 432 items in the other group | **Mixed**: Lean construction, computer-assisted exclusion of 433 |
+| [Fixed-shore finite-base table](qgt-nine-tests-432/table-verification/README.md) | 55 published numerical entries independently formalized; not new numerical records | **Lean** |
 
 ### Graph theory and impartial games
 
