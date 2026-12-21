@@ -1,0 +1,13 @@
+FiniteNormalize.lean
+AxisForce.lean
+MixedBridge.lean
+RowParity.lean
+Reach.lean
+LongWidth.lean
+FiniteShapes.lean
+Reflect.lean
+FinitePlacements.lean
+AdjShapes.lean
+WidthSpread.lean
+ConnectedCuts.lean
+FiniteCover.lean

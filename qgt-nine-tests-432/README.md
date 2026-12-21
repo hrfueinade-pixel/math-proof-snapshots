@@ -9,6 +9,10 @@ There are two disjoint groups, with exactly one hidden item in each. A test sele
 
 The work is AI-assisted. No peer-review or priority claim is made.
 
+## Formal verification of the published base table
+
+The separate [fixed-shore table verification](table-verification/README.md) package independently formalizes 55 of the 72 published finite-base exact maxima. The numerical entries are credited to the source literature. This does not formalize the nine-test exclusion of 433.
+
 ## Reproduce
 
 Run from the math-proof-snapshots repository root:

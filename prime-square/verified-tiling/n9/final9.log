@@ -1,0 +1,20 @@
+theorem GeneratedMask.no_width_7_9.{u_1} : ∀ {τ : Type u_1} (proto : List RowParity.ICell),
+  proto.length = 9 →
+    proto.Nodup →
+      RowParity.IConnected proto →
+        ∀ (u v : RowParity.ICell),
+          u ∈ proto →
+            v ∈ proto →
+              u.fst = 0 →
+                v.fst = 6 →
+                  (∀ (c : RowParity.ICell), c ∈ proto → 0 ≤ c.fst ∧ c.fst < 7) →
+                    ∀ (tiles : List τ) (cells : τ → List RowParity.Cell) (place : τ → RowParity.FullPlacement),
+                      (List.flatMap cells tiles).Perm (RowParity.square 9) →
+                        (∀ (t : τ),
+                            t ∈ tiles → (List.map RowParity.asInt (cells t)).Perm (List.map (place t).act proto)) →
+                          False :=
+fun {τ} proto size nd conn u v hu hv left right bound tiles cells place partition copies =>
+  RowParity.no_width_two_shift_orbit 9 (of_decide_eq_true (id (Eq.refl true))) GeneratedMask.shapes9Literal
+    GeneratedMask.reps9 GeneratedMask.ws9 GeneratedMask.shapes9_eq GeneratedMask.all_reps9 GeneratedMask.covered9 proto
+    size nd conn u v hu hv left right bound tiles cells place partition copies
+'GeneratedMask.no_width_7_9' depends on axioms: [propext, Classical.choice, Quot.sound]

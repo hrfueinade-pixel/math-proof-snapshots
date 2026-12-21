@@ -21,7 +21,7 @@ sh verify.sh lean
 
 - **docs** checks the index and relative file links in the root and contribution README files. It does not check mathematical statements.
 - **quick** adds the small independent computational checks. In pooled testing, it checks the winning strategy and saved upper-bound verdicts, but **does not independently recompute the exclusions of 433**.
-- **lean** runs the standalone Lean proof replays, including the finite certificates that use native computation. It does not run Mathlib-dependent proofs or the full C++ pooled-testing search. These have separate instructions below.
+- **lean** runs the standalone Lean proof replays, including the finite certificates that use native computation. It does not run Mathlib-dependent proofs, the full C++ pooled-testing search, or the new large finite tiling and fixed-shore table proofs. These have separate instructions below.
 
 All three modes fail if a required command fails. The Lean mode can take several minutes or longer; it requires Lean 4.19.0 on PATH. The quick checks use Python assertions; do not disable them.
 
@@ -34,9 +34,11 @@ Run these commands from the repository root, in separate shells or as written wi
 | [Sum-intersection, finite maxima](sum-intersection/README.md) | `(cd sum-intersection && python3 verify.py && lean SumIntersecting14.lean && lean SumIntersecting15.lean && lean SumIntersecting16.lean)` |
 | [Sum-intersection, anchor restrictions](sum-intersection/structural-anchors/README.md) | `(cd sum-intersection/structural-anchors && node five-anchor-check.js && node three-intersection-check.js)` |
 | [Prime-square tilings](prime-square/README.md) | Follow the pinned Mathlib setup and four Lean commands in the linked README. |
+| [Verified tiling families](prime-square/verified-tiling/README.md) | `(cd prime-square/verified-tiling && sh verify.sh all)`; select singleton, long-width, n5, n7, or n9 for one isolated replay. |
 | [QGT construction](qgt-nine-tests-432/lean/README.md) | `(cd qgt-nine-tests-432/lean && sh verify.sh)` |
 | [QGT upper-bound ingredients](qgt-nine-tests-432/upper-lean/CAPACITY.md) | `(cd qgt-nine-tests-432/upper-lean && bash verify-capacity.sh)` |
 | [QGT upper-bound full recomputation](qgt-nine-tests-432/proof/README.md) | `(cd qgt-nine-tests-432 && python3 proof/replay.py --full)` |
+| [QGT fixed-shore base table](qgt-nine-tests-432/table-verification/README.md) | `(cd qgt-nine-tests-432/table-verification && python3 replay.py --verify-only)` checks source packaging; replace --verify-only with all for full Lean replay (potentially much longer than ten minutes). |
 | [Alternating-gap rakes](alternating-gap-rakes/README.md) | `(cd alternating-gap-rakes && sh verify.sh)` |
 | [i-Mark, subtract 1](imark-universal/README.md) | `(cd imark-universal && sh verify.sh)` |
 | [i-Mark, coprime stride](imark-coprime-stride/README.md) | `(cd imark-coprime-stride && sh verify.sh)` |
