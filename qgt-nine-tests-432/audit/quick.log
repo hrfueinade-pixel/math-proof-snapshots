@@ -1,0 +1,9 @@
+Running python3 verifymore.py 432
+Verified 3888 distinct terminal histories, 3237 pools
+Pairs by test count [(8, 49), (9, 3839)]
+Running python3 check_partition.py 432
+432 3888 {9: 3839, 8: 49, 7: 0, 6: 0, 5: 0, 4: 0, 3: 0, 2: 0}
+Running python3 verifytable.py
+Verified all 33 nontrivial rectangle witnesses through seven tests: 7476 pairs
+All 48 allocations rejected in upper433.log
+Quick checks passed. Use --full to recompute exclusions.

@@ -1,0 +1,3 @@
+'McKay7Finite.dimensions' depends on axioms: [propext]
+'McKay7Finite.squareIdentity' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'McKay7Finite.incidenceIdentity' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]

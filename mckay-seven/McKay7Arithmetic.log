@@ -1,0 +1,7 @@
+'McKay7Arithmetic.dominant_gt_54' depends on axioms: [propext, Classical.choice, Quot.sound]
+'McKay7Arithmetic.dominant_gt_55' depends on axioms: [propext, Classical.choice, Quot.sound]
+'McKay7Arithmetic.symmetry_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'McKay7Arithmetic.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'McKay7Arithmetic.derivativeIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'McKay7Arithmetic.denomPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'McKay7Arithmetic.cubicDerivativePositive' depends on axioms: [propext, Classical.choice, Quot.sound]

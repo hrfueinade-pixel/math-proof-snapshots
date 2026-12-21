@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage[margin=1.15in]{geometry}
+\newtheorem{theorem}{Theorem}
+\title{The nine-test frontier for two groups with a nine-item shore}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider adaptive quantitative tests on two disjoint groups, each containing exactly one defective item. If the first group has nine items and nine tests are allowed, the second group can have at most 432 items. We give a machine-checked construction at 432 and a separate computer-assisted exclusion at 433. The verification scopes are different: the exclusion is not claimed to be formalized in Lean.
+\end{abstract}
+\section{Problem and result}
+Let \(n(k,m)\) denote the largest second-group size searchable in at most \(k\) tests when the first group has \(m\) items. A test chooses an arbitrary subset of the union of the two groups and returns the number of defectives in it. In graph terms, the unknown pair is an edge of a complete bipartite graph, and a test counts its endpoints in a selected vertex set. We use the notation and fixed-shore setting of Karpelevitch \cite{fixed}; see also \cite{adaptive} for small-budget comparisons. The fixed-shore formulas in \cite{fixed} cover smaller shores; an exact value for a particular nine-item test budget is not a formula for that entire shore.
+\begin{theorem}
+\(n(9,9)=432\).
+\end{theorem}
+\section{Exact decision recurrence}
+A state \(E\subseteq L\times R\) lists the possible defective pairs. Given \(A\subseteq L\) and \(B\subseteq R\), write
+\[
+ E_j(A,B)=\{(x,y)\in E:\mathbf 1_A(x)+\mathbf 1_B(y)=j\},
+ \qquad j=0,1,2.
+\]
+Let \(D_k(E)\) mean that \(E\) is searchable with \(k\) tests remaining. The exact recurrence is
+\[
+ D_0(E)\iff |E|\le 1,\qquad
+ D_{k+1}(E)\iff
+ |E|\le1\ \lor\
+ \exists A,B\;\bigwedge_{j=0}^2 D_k(E_j(A,B)).
+\]
+A strategy supplies its first test and one continuation for each feasible reply; conversely, combining those continuations gives a strategy. An empty reply state requires no continuation. Independent relabeling of the two shores does not change feasibility. Restricting the possible pairs preserves feasibility by replaying the same tests. If a state consists of disjoint complete bipartite components \(L_i\times R_i\), only the counts of selected vertices on each shore in each component matter, up to relabeling. With an allocation \((a_i,b_i)\) from a component of sizes \((\ell_i,r_i)\), the respective replies contribute rectangles of sizes
+\[
+ (\ell_i-a_i,r_i-b_i),\quad
+ (a_i,r_i-b_i)\text{ and }(\ell_i-a_i,b_i),\quad
+ (a_i,b_i).
+\]
+Rectangles of zero size are discarded; the two reply-one rectangles have disjoint vertex sets. Thus the compact state description is closed under testing, and checking allocation counts rather than literal subsets loses no branches. Two elementary necessary conditions, useful for checking exclusions, are \( |E|\le 3^k \) and maximum vertex degree at most \(2^k\). In the latter argument fix one defective; after removing its known contribution each subsequent reply is binary.
+\section{Certificates at the two boundary values}
+\paragraph{Construction at 432.}
+The supplied decision certificate begins by splitting the nine-item shore into groups of three and six and selects 217 of the 432 columns. Every feasible pair can be replayed through the certificate, interpreting each test as a selected subset of each current shore and using the actual count for the reply. Exhaustive replay checks all \(9\cdot432=3888\) pairs: 49 finish after eight tests and 3839 after nine. The pinned Lean 4.19.0 construction check verifies the lower-bound strategy. The depth histogram is an additional computational cross-check, not a separate assertion of formal verification.
+\paragraph{Exclusion at 433.}
+At the root \(K_{9,433}\), allocation counts exhaust possible first tests up to relabeling; complementing a test merely swaps replies zero and two. With \(a\le 4\) selected rows, \(b=9-a\), and \(x\) selected columns, solvability implies \(x,433-x\le U_8(b)\), where \(U_r(h)\) is the rectangle width cap for \(h\) rows and \(r\) tests. The caps at \(b=9,8,7,6,5\) are \(198,206,214,225,231\), respectively \cite{adaptive}. Only \(a=3,\ 208\le x\le225\) and \(a=4,\ 202\le x\le231\) survive, giving \(18+30=48\) allocations. The exact computation rejects the reply-one state \(K_{a,433-x}\sqcup K_{b,x}\) in eight tests for every survivor. Its recursive pruning is one-sided: it applies necessary screens, and a rectangle that merely passes a screen can optimistically be treated as searchable. Such optimistic returns can only prevent a rejection, not create one. The companion proof notes document each screen and the order in which auxiliary bounds are checked. The exclusion recomputes the auxiliary smaller-rectangle bounds on which the root screen depends; the list of survivor counts alone is not a certificate of rejection. This branch of the proof is computer-assisted, not the Lean theorem.
+\paragraph{Conclusion.}
+The feasible decision tree gives \(n(9,9)\ge432\). If a larger second shore were searchable, restriction to any 433 of its items would give a strategy at 433, contradicting the exclusion.
+\section{Reproduction and scope}
+The companion package separates the decision-tree replay, Lean lower bound, and exact upper-bound computation. For the upper bound, run the full recomputation rather than only replaying a supplied summary table; test the recurrence on singleton, empty, binary-star, and relabeled instances before auditing the root exclusions. For the lower bound, run the pinned Lean check and inspect the theorem and its axiom report, then independently replay every actual pair. A fresh independent build and replay of the upper-bound checker with GCC 14.2.0 and undefined-behavior sanitization rejected all 48 candidate openings, without sanitizer diagnostics. It also recomputed the smaller rectangle table and replayed all 33 nontrivial strategy witnesses (7,476 pairs). The final upper check took approximately 19 minutes. A separate literal-subset minimax oracle was exercised on 470 small shape/budget combinations, yielding no false rejections; this is a small-case cross-check rather than the proof at 433. The lower-bound Lean verification was also rebuilt, with the four reported theorems requiring no axioms.
+
+The supplied archive contains the original proof package and the fresh audit log. From the extracted proof-package root, run \texttt{python3 proof/replay.py --full} to recompute the exclusion and \texttt{cd lean \&\& sh verify.sh} for the Lean lower-bound check. The upper computation remains computer-assisted. The result does not establish the asymptotics or all test budgets for a nine-item shore.
+\paragraph{Disclosure.}
+AI tools assisted exploration, code and manuscript preparation. The claims are restricted to the explicit written arguments and reproducible checks described above.
+\begin{thebibliography}{9}
+\bibitem{adaptive}
+F.~Karpelevitch, \emph{Certified exact bounds for adaptive quantitative group testing with two defectives}, \href{https://arxiv.org/abs/2609.38489}{arXiv:2609.38489} (2026).
+\bibitem{fixed}
+F.~Karpelevitch, \emph{Quantitative group testing with a fixed shore: sharp asymptotics and exact formulas}, \href{https://arxiv.org/abs/2611.09076v2}{arXiv:2611.09076v2} (2026).
+\end{thebibliography}
+\end{document}
+
