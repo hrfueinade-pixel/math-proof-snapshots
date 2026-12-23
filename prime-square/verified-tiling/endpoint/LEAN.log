@@ -1,0 +1,27 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'Endpoint.placeEval' depends on axioms: [propext, Quot.sound]
+'Endpoint.boardEval' depends on axioms: [propext, Quot.sound]
+'Endpoint.certified2' depends on axioms: [propext, Quot.sound]
+'Endpoint.certified3' depends on axioms: [propext, Quot.sound]
+'Endpoint.weighted_contradiction' depends on axioms: [propext, Quot.sound]
+'Endpoint.scaled_weighted_contradiction' depends on axioms: [propext, Quot.sound]
+'Endpoint.obstruct_from_certificate' depends on axioms: [propext, Quot.sound]
+'Endpoint.classAt_range' depends on axioms: [propext, Quot.sound]
+'Endpoint.classAt_slice' depends on axioms: [propext, Quot.sound]
+'Endpoint.classAt_reflect' depends on axioms: [propext]
+'Endpoint.no_endpoint2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.no_endpoint3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Endpoint.no_endpoint2 (t D : Nat) (hD : 0 < D) (tiles : List (List Endpoint.Cell))
+  (partition : tiles.flatten.Perm (List.replicate D (Endpoint.square (9 + 2 * t))).flatten)
+  (copies : ∀ (tile : List Endpoint.Cell), tile ∈ tiles → Endpoint.legal (9 + 2 * t) 2 tile) : False
+Endpoint.no_endpoint3 (t D : Nat) (hD : 0 < D) (tiles : List (List Endpoint.Cell))
+  (partition : tiles.flatten.Perm (List.replicate D (Endpoint.square (13 + 2 * t))).flatten)
+  (copies : ∀ (tile : List Endpoint.Cell), tile ∈ tiles → Endpoint.legal (13 + 2 * t) 3 tile) : False
+Endpoint.no_endpoint2 (t D : Nat) (hD : 0 < D) (tiles : List (List Endpoint.Cell))
+  (partition : tiles.flatten.Perm (List.replicate D (Endpoint.square (9 + 2 * t))).flatten)
+  (copies : ∀ (tile : List Endpoint.Cell), tile ∈ tiles → Endpoint.legal (9 + 2 * t) 2 tile) : False
+Endpoint.no_endpoint3 (t D : Nat) (hD : 0 < D) (tiles : List (List Endpoint.Cell))
+  (partition : tiles.flatten.Perm (List.replicate D (Endpoint.square (13 + 2 * t))).flatten)
+  (copies : ∀ (tile : List Endpoint.Cell), tile ∈ tiles → Endpoint.legal (13 + 2 * t) 3 tile) : False
+'Endpoint.no_endpoint2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint.no_endpoint3' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -19,6 +19,7 @@ case "$mode" in
     run sum-intersection python3 verify.py
     run sum-intersection/structural-anchors node five-anchor-check.js
     run sum-intersection/structural-anchors node three-intersection-check.js
+    run prime-square/verified-tiling/endpoint python3 verify.py
     run qgt-nine-tests-432 python3 proof/replay.py
     run qgt-nine-tests-432 python3 audit/verify-openings.py
     run qgt-nine-tests-432/table-verification python3 replay.py --verify-only
@@ -37,6 +38,7 @@ case "$mode" in
     run sum-intersection lean SumIntersecting14.lean
     run sum-intersection lean SumIntersecting15.lean
     run sum-intersection lean SumIntersecting16.lean
+    run prime-square/verified-tiling sh verify.sh endpoint
     run qgt-nine-tests-432/lean sh verify.sh
     run qgt-nine-tests-432/upper-lean bash verify-capacity.sh
     run alternating-gap-rakes sh verify.sh

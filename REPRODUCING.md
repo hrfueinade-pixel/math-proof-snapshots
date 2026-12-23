@@ -34,7 +34,8 @@ Run these commands from the repository root, in separate shells or as written wi
 | [Sum-intersection, finite maxima](sum-intersection/README.md) | `(cd sum-intersection && python3 verify.py && lean SumIntersecting14.lean && lean SumIntersecting15.lean && lean SumIntersecting16.lean)` |
 | [Sum-intersection, anchor restrictions](sum-intersection/structural-anchors/README.md) | `(cd sum-intersection/structural-anchors && node five-anchor-check.js && node three-intersection-check.js)` |
 | [Prime-square tilings](prime-square/README.md) | Follow the pinned Mathlib setup and four Lean commands in the linked README. |
-| [Verified tiling families](prime-square/verified-tiling/README.md) | `(cd prime-square/verified-tiling && sh verify.sh all)`; select singleton, long-width, n5, n7, or n9 for one isolated replay. |
+| [Verified tiling families](prime-square/verified-tiling/README.md) | `(cd prime-square/verified-tiling && sh verify.sh all)`; select singleton, long-width, n5, n7, n9, or endpoint for one isolated replay. |
+| [Infinite endpoint tiling obstructions](prime-square/verified-tiling/endpoint/README.md) | `sh prime-square/verified-tiling/verify.sh endpoint`; `(cd prime-square/verified-tiling/endpoint && python3 verify.py)` |
 | [QGT construction](qgt-nine-tests-432/lean/README.md) | `(cd qgt-nine-tests-432/lean && sh verify.sh)` |
 | [QGT upper-bound ingredients](qgt-nine-tests-432/upper-lean/CAPACITY.md) | `(cd qgt-nine-tests-432/upper-lean && bash verify-capacity.sh)` |
 | [QGT upper-bound full recomputation](qgt-nine-tests-432/proof/README.md) | `(cd qgt-nine-tests-432 && python3 proof/replay.py --full)` |
