@@ -1,0 +1,5 @@
+d=2, odd n>=9: 24 symbolic placement types (13 nonzero), board sum coefficients [448, 3432, 0, 0]; 828 direct placements checked
+d=3, odd n>=13: 48 symbolic placement types (24 nonzero), board sum coefficients [78, 0, 0, 0]; 1296 direct placements checked
+n=7, d=2: exact positive fractional cover using 80 distinct placements
+n=9, d=3: exact positive fractional cover using 72 distinct placements
+n=11, d=3: exact positive fractional cover using 160 distinct placements

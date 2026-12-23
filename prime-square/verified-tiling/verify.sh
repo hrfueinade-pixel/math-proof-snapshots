@@ -31,7 +31,7 @@ replay() {
   (cd "$tmp/$d" && sh replay.sh)
 }
 case "${1:-all}" in
-  singleton|long-width|n5|n7|n9) replay "$1" ;;
-  all) for d in singleton long-width n5 n7 n9; do replay "$d"; done ;;
-  *) printf 'Usage: sh verify.sh [all|singleton|long-width|n5|n7|n9]\n' >&2; exit 2 ;;
+  singleton|long-width|n5|n7|n9|endpoint) replay "$1" ;;
+  all) for d in singleton long-width n5 n7 n9 endpoint; do replay "$d"; done ;;
+  *) printf 'Usage: sh verify.sh [all|singleton|long-width|n5|n7|n9|endpoint]\n' >&2; exit 2 ;;
 esac
