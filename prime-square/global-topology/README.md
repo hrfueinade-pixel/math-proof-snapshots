@@ -1,14 +1,14 @@
 # Global boundary topology and phase-capacity duals
 
-For a hypothetical nonbar tiling of a (p	imes p) square by (p) congruent connected (p)-cell polyominoes, we prove several necessary conditions. All eight square symmetries are allowed. The results concern [MathOverflow 487157](https://mathoverflow.net/questions/487157), and **do not settle the unrestricted conjecture**.
+For a hypothetical nonbar tiling of a p×p square by (p) congruent connected (p)-cell polyominoes, we prove several necessary conditions. All eight square symmetries are allowed. The results concern [MathOverflow 487157](https://mathoverflow.net/questions/487157), and **do not settle the unrestricted conjecture**.
 
 ## Checked theorems
 
 [PrimeGlobalTopologyCycle.lean](PrimeGlobalTopologyCycle.lean) contains complete proofs of the following statements for the stated actual finite board partitions:
 
-- **Single simple boundary:** `GridCut.tiling_single_boundary_cycle` constructs an actual finite simple-graph cycle of lattice seam edges containing every edge separating a tile cell from its complement. The theorem uses connectivity of both the tile and its full-grid complement and excludes alternating diagonal-only occupancy of every (2	imes2) block. Primality is not required for this geometric implication.
+- **Single simple boundary:** `GridCut.tiling_single_boundary_cycle` constructs an actual finite simple-graph cycle of lattice seam edges containing every edge separating a tile cell from its complement. The theorem uses connectivity of both the tile and its full-grid complement and excludes alternating diagonal-only occupancy of every 2×2 block. Primality is not required for this geometric implication.
 - **Global separators:** `GridCut.contact_connected_after_delete` shows the tile-contact graph remains connected after deletion of any one tile. `GridCut.contact_connected_outside_small_union` extends this to a removed union fitting within a single-tile maximum span with room on a board face in each axis.
-- **Parity and corner capacities:** `PrimeArbitraryPhase.prototype_dual` gives an exact shape-level four-phase dual inequality for odd (p), with corner capacity computed only from occupied prototype corners. The integer checkerboard and axial totals are derived from the actual cover. See [an infinite shape family](phase-family.md) illustrating the extra exclusion from this inequality; its family audit is written, rather than formalized in Lean.
+- **Parity and corner capacities:** `PrimeArbitraryPhase.prototype_dual` gives an exact shape-level four-phase dual inequality for odd p, with corner capacity computed only from occupied prototype corners. The integer checkerboard and axial totals are derived from the actual cover. See [an infinite shape family](phase-family.md) illustrating the extra exclusion from this inequality; its family audit is written, rather than formalized in Lean.
 - **Weighted wall dual:** `PrimeGeneralBoundaryDual.boundary_dual` sums arbitrary integer side weights, cell potentials, and corner charges. It supports exact residue-class or placement-level linear certificates without trusting their search algorithm.
 - **Vertex curvature:** `PrimeVertexCurvature.vertex_curvature_set` proves the signed local curvature sum over any chosen finite set of grid vertices is at least the count of vertices with one board quadrant. This permits residue-class curvature constraints in addition to cell occupancy and boundary lengths.
 
