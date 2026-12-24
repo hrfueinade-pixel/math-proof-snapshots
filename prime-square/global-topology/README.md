@@ -12,6 +12,13 @@ For a hypothetical nonbar tiling of a p×p square by p congruent connected p-cel
 - **Weighted wall dual:** `PrimeGeneralBoundaryDual.boundary_dual` sums arbitrary integer side weights, cell potentials, and corner charges. It supports exact residue-class or placement-level linear certificates without trusting their search algorithm.
 - **Vertex curvature:** `PrimeVertexCurvature.vertex_curvature_set` proves the signed local curvature sum over any chosen finite set of grid vertices is at least the count of vertices with one board quadrant. This permits residue-class curvature constraints in addition to cell occupancy and boundary lengths.
 
+### Further global corner obstructions
+
+- [PrimeCornerHall.lean](PrimeCornerHall.lean): `CornerGeo.signed_congruent_tiling_corner_hall` shows that the concave corner types of a prototype admit an injective matching to compatible convex corner types. Every actual concave occurrence must have a partner filling its missing quadrant; disjointness and congruence transport this occurrence matching to a Hall condition on the prototype. Compatibility uses the actual local occupied cells and permits signed coordinate permutations, not merely a count of corners. The theorem does not require primality.
+- [PrimeDirectionalCurvature.lean](PrimeDirectionalCurvature.lean): `PrimeVertexCurvature.directional_curvature_set` refines the scalar curvature inequality by choosing one distinguished quadrant at each selected vertex and accounting for the signed contribution in that direction. This is a necessary condition on actual board partitions, not a complete tiling criterion.
+
+Both exact files passed independent strict Lean 4.33.1 kernel replay against the same pinned Mathlib, with only standard axioms. SHA-256: corner Hall `67d44aceb8a9c9d9b270a4008ea8ff2ea164aa2cf29fca91f527dd054c14eeb2`; directional curvature `a4214163fa9422bc7b505578572f3a4b574b1b07897b8a50080a35827cc29a00`.
+
 The earlier consolidated boundary conditions are recorded by [Left to Solve reduction #349559](https://github.com/lefttosolve2/open-math-agents/pull/349559) and [proof #349608](https://github.com/lefttosolve2/open-math-agents/pull/349608). Those are separate accepted scoped results; the new source here is an independently replayable standalone development.
 
 ## Reproduce
@@ -19,12 +26,14 @@ The earlier consolidated boundary conditions are recorded by [Left to Solve redu
 This contribution uses Lean **4.33.1**, unlike most earlier snapshots. Pin Mathlib to commit `0df444a360eaa60ab8c11dca51a86af692955474`. With elan installed, from the repository root:
 
 ```sh
-proof="$(pwd)/prime-square/global-topology/PrimeGlobalTopologyCycle.lean"
+proof_dir="$(pwd)/prime-square/global-topology"
 git clone --filter=blob:none https://github.com/leanprover-community/mathlib4.git mathlib-global-topology
 cd mathlib-global-topology
 git checkout 0df444a360eaa60ab8c11dca51a86af692955474
 lake exe cache get
-lake env lean -DautoImplicit=false -DwarningAsError=true "$proof"
+for proof in PrimeGlobalTopologyCycle.lean PrimeCornerHall.lean PrimeDirectionalCurvature.lean; do
+  lake env lean -DautoImplicit=false -DwarningAsError=true "$proof_dir/$proof" || exit 1
+done
 ```
 
 The exact source passed that strict command against the pinned Mathlib checkout. All printed theorem axiom lists contain only `propext`, `Classical.choice`, and `Quot.sound` (or subsets). No `sorry`, `admit`, custom axioms, or `native_decide` are used. The source SHA-256 is `e626e514f5d69c962bc66f5c38cbd59379d24d1e75ae8c2919436683bd1d9304`. Network access is needed for the pinned dependencies and cache.
