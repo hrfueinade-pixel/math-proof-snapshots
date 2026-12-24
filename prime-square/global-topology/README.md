@@ -1,6 +1,6 @@
 # Global boundary topology and phase-capacity duals
 
-For a hypothetical nonbar tiling of a p×p square by (p) congruent connected (p)-cell polyominoes, we prove several necessary conditions. All eight square symmetries are allowed. The results concern [MathOverflow 487157](https://mathoverflow.net/questions/487157), and **do not settle the unrestricted conjecture**.
+For a hypothetical nonbar tiling of a p×p square by p congruent connected p-cell polyominoes, we prove several necessary conditions. All eight square symmetries are allowed. The results concern [MathOverflow 487157](https://mathoverflow.net/questions/487157), and **do not settle the unrestricted conjecture**.
 
 ## Checked theorems
 
