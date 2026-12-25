@@ -27,6 +27,7 @@ Each row links to the full statement, source, and limitations. Verification labe
 | Result | Scope | Verification |
 | --- | --- | --- |
 | [Nine adaptive tests with a nine-item shore](qgt-nine-tests-432/README.md) | Exact maximum 432 items in the other group | **Mixed**: Lean construction, computer-assisted exclusion of 433 |
+| [Nine adaptive tests with a ten-item shore](qgt-nine-tests-ten-shore-419/README.md) | Exact maximum 419 items in the other group | **Mixed**: Lean construction and labelled recurrence; independently replayed computer-assisted exclusion of 420 |
 | [Fixed-shore finite-base table](qgt-nine-tests-432/table-verification/README.md) | 55 published numerical entries independently formalized; not new numerical records | **Lean** |
 
 ### Graph theory and impartial games

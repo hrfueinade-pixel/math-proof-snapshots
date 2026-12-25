@@ -1,0 +1,17 @@
+'QGT.check_sound' does not depend on any axioms
+'QGT.verified419' does not depend on any axioms
+'QGT.identifies419' does not depend on any axioms
+'QGT.lower419' does not depend on any axioms
+'QGT.check_sound' does not depend on any axioms
+'QGT.verified419' does not depend on any axioms
+'QGT.identifies419' does not depend on any axioms
+'QGT.lower419' does not depend on any axioms
+'QGT.answer_le_two' does not depend on any axioms
+'QGT.solvable_restrict' does not depend on any axioms
+'QGT.solvable_zero_iff' depends on axioms: [propext]
+'QGT.solvable_succ_iff' depends on axioms: [propext, Quot.sound]
+'QGT.full_rectangle_solvable_iff' does not depend on any axioms
+'QGT.rectZero_iff' depends on axioms: [propext]
+'QGT.rectOne_iff' depends on axioms: [propext]
+'QGT.rectTwo_iff' depends on axioms: [propext]
+'QGT.solvable_rect_succ' depends on axioms: [propext, Quot.sound]

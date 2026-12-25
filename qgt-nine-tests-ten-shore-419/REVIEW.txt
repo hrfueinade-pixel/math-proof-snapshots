@@ -1,0 +1,12 @@
+Local mathematical verification, Dec 25 2026. No external peer review or priority claim.
+Independent replay checked all six-test and final seven-test identifiers once:
+6: 20195/20195 completed negatives
+7: 11338/11338 completed negatives
+4: 24931/24931; 5: 95577/95577; all deletion claims independently checked.
+Pair table 4364 entries; triple table 99717 entries; 1791 forbidden quadruples.
+Lean lower construction and labelled minimax recurrence verified; full upper not Lean-verified.
+
+ROOT OPENINGS 83 before complement symmetry
+TOTAL {'basic': 465370, 'obligation': 19225} unique r7 obligations 11985 missing 0
+
+Fresh standalone package replay: exit 0, 738.83 seconds wall time, 8 workers, x86-64, GCC 14.2.0, Python 3.12.16, NumPy 2.3.5. Fresh Lean 4.19.0 replay exit 0. See both fresh-package logs.

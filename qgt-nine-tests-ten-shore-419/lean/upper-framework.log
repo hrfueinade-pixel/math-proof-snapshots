@@ -1,0 +1,5 @@
+'QGT.answer_le_two' does not depend on any axioms
+'QGT.solvable_restrict' does not depend on any axioms
+'QGT.solvable_zero_iff' depends on axioms: [propext]
+'QGT.solvable_succ_iff' depends on axioms: [propext, Quot.sound]
+'QGT.full_rectangle_solvable_iff' does not depend on any axioms
