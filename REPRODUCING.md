@@ -8,7 +8,7 @@ Start with the [research index](README.md). Follow the linked contribution READM
 - Node.js 18 or later (for the exact JavaScript verifiers).
 - Lean 4.19.0, installed through elan or an equivalent pinned toolchain. Put its executable on PATH.
 - A POSIX shell and Bash for the existing Lean replay scripts.
-- A C++17 compiler (g++) for the full pooled-testing recomputation only.
+- A C++17 compiler (g++) for the full pooled-testing recomputations. NumPy is required for the standalone ten-item-shore upper replay.
 - Network access and Mathlib v4.19.0 for the two Mathlib-based contributions. Their Lake configuration pins the Mathlib version; a fresh `lake update` downloads dependencies. They are not claimed to be hermetic/offline builds.
 
 ## Repository checks
@@ -39,6 +39,7 @@ Run these commands from the repository root, in separate shells or as written wi
 | [QGT construction](qgt-nine-tests-432/lean/README.md) | `(cd qgt-nine-tests-432/lean && sh verify.sh)` |
 | [QGT upper-bound ingredients](qgt-nine-tests-432/upper-lean/CAPACITY.md) | `(cd qgt-nine-tests-432/upper-lean && bash verify-capacity.sh)` |
 | [QGT upper-bound full recomputation](qgt-nine-tests-432/proof/README.md) | `(cd qgt-nine-tests-432 && python3 proof/replay.py --full)` |
+| [QGT exact ten-item shore](qgt-nine-tests-ten-shore-419/README.md) | `(cd qgt-nine-tests-ten-shore-419/lean && sh verify.sh)` for Lean; `(cd qgt-nine-tests-ten-shore-419 && sh verify-upper.sh)` for full exact upper replay (about 12 minutes on eight workers; NumPy required). |
 | [QGT fixed-shore base table](qgt-nine-tests-432/table-verification/README.md) | `(cd qgt-nine-tests-432/table-verification && python3 replay.py --verify-only)` checks source packaging; replace --verify-only with all for full Lean replay (potentially much longer than ten minutes). |
 | [Alternating-gap rakes](alternating-gap-rakes/README.md) | `(cd alternating-gap-rakes && sh verify.sh)` |
 | [i-Mark, subtract 1](imark-universal/README.md) | `(cd imark-universal && sh verify.sh)` |
