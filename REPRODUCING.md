@@ -6,7 +6,7 @@ Start with the [research index](README.md). Follow the linked contribution READM
 
 - Python 3.10 or later (standard library only for the quick checks).
 - Node.js 18 or later (for the exact JavaScript verifiers).
-- Lean 4.19.0, installed through elan or an equivalent pinned toolchain. Put its executable on PATH.
+- Lean 4.19.0, installed through elan or an equivalent pinned toolchain, for the existing repository-wide replay. The global prime-square topology snapshot separately uses Lean 4.33.1 and its pinned Mathlib commit.
 - A POSIX shell and Bash for the existing Lean replay scripts.
 - A C++17 compiler (g++) for the full pooled-testing recomputations. NumPy is required for the standalone ten-item-shore upper replay.
 - Network access and Mathlib v4.19.0 for the two Mathlib-based contributions. Their Lake configuration pins the Mathlib version; a fresh `lake update` downloads dependencies. They are not claimed to be hermetic/offline builds.
@@ -35,6 +35,7 @@ Run these commands from the repository root, in separate shells or as written wi
 | [Sum-intersection, anchor restrictions](sum-intersection/structural-anchors/README.md) | `(cd sum-intersection/structural-anchors && node five-anchor-check.js && node three-intersection-check.js)` |
 | [Prime-square tilings](prime-square/README.md) | Follow the pinned Mathlib setup and four Lean commands in the linked README. |
 | [Verified tiling families](prime-square/verified-tiling/README.md) | `(cd prime-square/verified-tiling && sh verify.sh all)`; select singleton, long-width, n5, n7, n9, or endpoint for one isolated replay. |
+| [Global prime-square topology and phase duals](prime-square/global-topology/README.md) | Follow the independent Lean 4.33.1 / pinned Mathlib replay in the linked README. |
 | [Infinite endpoint tiling obstructions](prime-square/verified-tiling/endpoint/README.md) | `sh prime-square/verified-tiling/verify.sh endpoint`; `(cd prime-square/verified-tiling/endpoint && python3 verify.py)` |
 | [QGT construction](qgt-nine-tests-432/lean/README.md) | `(cd qgt-nine-tests-432/lean && sh verify.sh)` |
 | [QGT upper-bound ingredients](qgt-nine-tests-432/upper-lean/CAPACITY.md) | `(cd qgt-nine-tests-432/upper-lean && bash verify-capacity.sh)` |
