@@ -40,6 +40,7 @@ Run these commands from the repository root, in separate shells or as written wi
 | [QGT upper-bound ingredients](qgt-nine-tests-432/upper-lean/CAPACITY.md) | `(cd qgt-nine-tests-432/upper-lean && bash verify-capacity.sh)` |
 | [QGT upper-bound full recomputation](qgt-nine-tests-432/proof/README.md) | `(cd qgt-nine-tests-432 && python3 proof/replay.py --full)` |
 | [QGT exact ten-item shore](qgt-nine-tests-ten-shore-419/README.md) | `(cd qgt-nine-tests-ten-shore-419/lean && sh verify.sh)` for Lean; `(cd qgt-nine-tests-ten-shore-419 && sh verify-upper.sh)` for full exact upper replay (about 12 minutes on eight workers; NumPy required). |
+| [QGT exact eleven-item shore](qgt-nine-tests-eleven-shore-406/README.md) | `sh qgt-nine-tests-eleven-shore-406/verify-lower.sh` for two constructions; `sh qgt-nine-tests-eleven-shore-406/verify-upper.sh` for a fresh upper replay (five workers, depends on the previously checked 419 data). |
 | [QGT fixed-shore base table](qgt-nine-tests-432/table-verification/README.md) | `(cd qgt-nine-tests-432/table-verification && python3 replay.py --verify-only)` checks source packaging; replace --verify-only with all for full Lean replay (potentially much longer than ten minutes). |
 | [Alternating-gap rakes](alternating-gap-rakes/README.md) | `(cd alternating-gap-rakes && sh verify.sh)` |
 | [i-Mark, subtract 1](imark-universal/README.md) | `(cd imark-universal && sh verify.sh)` |

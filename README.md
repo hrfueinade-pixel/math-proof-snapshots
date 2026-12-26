@@ -28,6 +28,7 @@ Each row links to the full statement, source, and limitations. Verification labe
 | --- | --- | --- |
 | [Nine adaptive tests with a nine-item shore](qgt-nine-tests-432/README.md) | Exact maximum 432 items in the other group | **Mixed**: Lean construction, computer-assisted exclusion of 433 |
 | [Nine adaptive tests with a ten-item shore](qgt-nine-tests-ten-shore-419/README.md) | Exact maximum 419 items in the other group | **Mixed**: Lean construction and labelled recurrence; independently replayed computer-assisted exclusion of 420 |
+| [Nine adaptive tests with an eleven-item shore](qgt-nine-tests-eleven-shore-406/README.md) | Exact maximum 406 items in the other group | **Computer-assisted**: two labelled constructions and full replay of exclusion of 407 |
 | [Fixed-shore finite-base table](qgt-nine-tests-432/table-verification/README.md) | 55 published numerical entries independently formalized; not new numerical records | **Lean** |
 
 ### Graph theory and impartial games
@@ -44,6 +45,7 @@ Each row links to the full statement, source, and limitations. Verification labe
 - **Lean:** the stated theorem is checked in Lean with only standard axioms.
 - **Lean + native computation:** the stated theorem is checked in Lean using finite `native_decide` computations; the README identifies the trust boundary.
 - **Mixed:** different parts of the claim have different verification methods, as identified in the row.
+- **Computer-assisted:** an exact finite proof with executable certificates and a documented trust boundary; not an end-to-end Lean formalization.
 - **Written + Lean components:** a written proof with formally verified supporting statements, not an end-to-end formalization.
 - **Written + finite checks:** mathematical arguments with executable checks of finite ingredients, not an end-to-end formal proof.
 

@@ -22,6 +22,7 @@ case "$mode" in
     run prime-square/verified-tiling/endpoint python3 verify.py
     run qgt-nine-tests-432 python3 proof/replay.py
     run qgt-nine-tests-432 python3 audit/verify-openings.py
+    run qgt-nine-tests-eleven-shore-406 sh verify-lower.sh
     run qgt-nine-tests-432/table-verification python3 replay.py --verify-only
     run imark-universal python3 -B -S verify.py
     run imark-coprime-stride python3 -B -S verify.py
