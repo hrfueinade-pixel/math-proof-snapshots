@@ -8,6 +8,8 @@ The written proofs in [paper.md](paper.md) and `paper.tex` show that if a connec
 
 The [verified tiling collection](verified-tiling/README.md) contains three additional scoped results: the four-singleton parity obstruction, the general long-width obstruction for odd squares, and the finite width n−2 cases n = 5, 7, 9. Each is formalized end to end for its stated hypotheses, with all eight square symmetries and actual exact board partitions. None settles the unrestricted prime-square question.
 
+The [global topology and phase dual collection](global-topology/README.md) separately proves single simple tile perimeters, deletion-connectivity and residue-sensitive boundary constraints in Lean 4.33.1. These are additional necessary conditions, not the full conjecture.
+
 ## Verification scope of the earlier written results
 
 The included Lean code verifies the algebraic and geometric components, not the entire written theorem:

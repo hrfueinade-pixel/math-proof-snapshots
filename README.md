@@ -1,6 +1,6 @@
 # Math Proof Snapshots
 
-A curated collection of AI-assisted mathematical research: explicit theorem statements, readable proofs, Lean 4.19.0 formalizations, and reproducible computational certificates in combinatorics, graph theory, impartial games, and quantitative group testing.
+A curated collection of AI-assisted mathematical research: explicit theorem statements, readable proofs, pinned Lean formalizations (4.19.0 and 4.33.1), and reproducible computational certificates in combinatorics, graph theory, impartial games, and quantitative group testing.
 
 **[Browse the results](#research-index) · [Reproduce a result](REPRODUCING.md) · [Review and release standards](CONTRIBUTING.md)**
 
@@ -18,6 +18,7 @@ Each row links to the full statement, source, and limitations. Verification labe
 | [Four singleton parity projections](prime-square/verified-tiling/singleton/README.md) | Odd square tilings with four singleton odd-count projections excluded | **Lean** |
 | [Long-width square-tiling obstruction](prime-square/verified-tiling/long-width/README.md) | Width n−d excluded for odd n > 2d² + 6d | **Lean** |
 | [Infinite endpoint-row tiling obstructions](prime-square/verified-tiling/endpoint/README.md) | Odd n ≥ 9 (width n−2), odd n ≥ 13 (width n−3); endpoint two-row tiles, even rational fractional covers excluded | **Lean** |
+| [Global prime-square topology and phase duals](prime-square/global-topology/README.md) | Single simple lattice perimeter, tile-contact separators, phase capacity and vertex curvature | **Lean** |
 | [Finite width n−2 tiling cases](prime-square/verified-tiling/README.md) | Exact exclusions for n = 5, 7 and 9 | **Lean** |
 | [Two-fold toroidal line covers](toroidal-ku-uniform/README.md) | Exact minimum 2k + 2 for positive multiples of three | **Lean** |
 | [McKay quartic extremizers](mckay-seven/README.md) | Exact seven-vertex, three-element case | **Written + Lean components**; exact integer verifier |
