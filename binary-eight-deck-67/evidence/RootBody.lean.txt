@@ -1,0 +1,36 @@
+set_option Elab.async false
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+open Link Peak
+namespace PacketFinish
+theorem jointSourceCap : AtMost (jointSource (joined factorHash)) 13155 :=
+ Geometry.counted.jointBound (v:=catSource) (par:=coarse) (h:=joined factorHash) Geometry.ids (Actual.shared (Assembly.sidesOf a b)) registered
+theorem jointOKCap : AtMost EightDeckBridge.jointOK 13155 :=
+ EightDeckBridge.joint_upper jointSourceCap
+#print axioms Geometry.counted
+#print axioms covered
+#print axioms jointSourceCap
+#print axioms jointOKCap
+end PacketFinish
+#check PacketFinish.jointOKCap
+
+namespace PackedActual
+open EightDeckBridge
+theorem classification
+ (x y : Fin 67→Bool) (hne : x≠y)
+ (h : ∀ p : Fin 8→Bool, FinDeck x p=FinDeck y p) :
+ (x=wordFin KnownMask.x1 ∧ y=wordFin KnownMask.y1) ∨
+ (x=wordFin KnownMask.y1 ∧ y=wordFin KnownMask.x1) ∨
+ (x=wordFin KnownMask.x2 ∧ y=wordFin KnownMask.y2) ∨
+ (x=wordFin KnownMask.y2 ∧ y=wordFin KnownMask.x2) :=
+ final_withHigh recovered aligned PacketFinish.jointOKCap x y hne h
+#print axioms classification
+end PackedActual
+
+namespace OMA.S_are_there_exactly_two_binary_8_deck_collisions_at_length_67_p_0063
+theorem exact_main :
+    ∀ x y : Fin 67 → Bool, x ≠ y → (∀ p : Fin 8 → Bool, deck x p = deck y p) →
+      (x = u ∧ y = v) ∨ (x = v ∧ y = u) ∨ (x = c u ∧ y = c v) ∨ (x = c v ∧ y = c u) :=
+ exact_statement PackedActual.classification
+#print axioms exact_main
+end OMA.S_are_there_exactly_two_binary_8_deck_collisions_at_length_67_p_0063
