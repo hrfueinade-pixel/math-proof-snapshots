@@ -23,6 +23,12 @@ Each row links to the full statement, source, and limitations. Verification labe
 | [Two-fold toroidal line covers](toroidal-ku-uniform/README.md) | Exact minimum 2k + 2 for positive multiples of three | **Lean** |
 | [McKay quartic extremizers](mckay-seven/README.md) | Exact seven-vertex, three-element case | **Written + Lean components**; exact integer verifier |
 
+### Finite reconstruction
+
+| Result | Scope | Verification |
+| --- | --- | --- |
+| [Binary 8-deck collisions](binary-eight-deck-67/README.md) | Exact classification at length 67 | **Lean (complete local proof); source replay bundle included; fresh replay pending** |
+
 ### Quantitative group testing
 
 | Result | Scope | Verification |
