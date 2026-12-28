@@ -54,6 +54,6 @@ The standalone test of the three i-Mark modules uses their shared source layout 
 
 A green verification script confirms its advertised scope only. A saved log check is not an independent recomputation, a finite check is not a proof for unbounded parameters, and a checked Lean lemma does not formalize an entire written argument. The individual READMEs identify which trust boundary applies. When reporting a result, record the commit, command, tool versions, and exact theorem or certificate checked.
 
-## Binary 8-deck draft snapshot (Lean 4.33.1)
+## Binary 8-deck snapshot (Lean 4.33.1)
 
-Run `python3 binary-eight-deck-67/verify_known_pairs.py` to check the exhibited collisions only. The exact local proof has a separate pinned toolchain and modular replay plan in [REPLAY.md](binary-eight-deck-67/REPLAY.md); the required public certificate bundle is pending and the theorem is not replayed by the repository-wide checks.
+Run `python3 binary-eight-deck-67/verify_known_pairs.py` to check the exhibited collisions only. The exact local proof has a separate pinned toolchain and modular replay plan in [REPLAY.md](binary-eight-deck-67/REPLAY.md); run `python3 binary-eight-deck-67/replay/reconstruct.py --verify-only` to check the included source/data bundle. The full theorem is not replayed by the repository-wide checks.

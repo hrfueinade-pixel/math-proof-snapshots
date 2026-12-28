@@ -1,6 +1,6 @@
 # Binary 8-deck collisions at length 67
 
-**Draft snapshot — complete mathematical theorem checked locally in Lean; full public replay bundle pending.**
+**Complete mathematical theorem checked locally in Lean; source replay bundle included.**
 
 For a binary word `w` of length 67 and a word `p` of length eight, let `D_w(p)` count increasing sequences of eight positions of `w` spelling `p` (gaps are allowed). Let `c(w)` be bitwise complement. Define
 
@@ -22,7 +22,7 @@ The completed local development proceeds by an exact reduction to primitive sign
 3. Check 13,155 distinct primitive candidate masks. The completion certificates exclude 13,154 of them (13,069 ordinary, 78 high, and seven hard cases); the remaining mask yields exactly the two pairs stated above.
 4. Join the exhaustive bound, completion certificates, and exact target. The final theorem `OMA.S_are_there_exactly_two_binary_8_deck_collisions_at_length_67_p_0063.exact_main` was checked on December 27, 2026 with Lean 4.33.1, trust level zero, and only `propext`, `Classical.choice`, and `Quot.sound`.
 
-See the [final theorem source excerpt](evidence/RootBody.lean.txt), [recorded axiom report](evidence/FinalRootMixed.log), and [replay notes and archive manifest](REPLAY.md). These are evidence from the local modular proof, **not a standalone proof or a fresh full replay from this repository**.
+See the [final theorem source excerpt](evidence/RootBody.lean.txt), [recorded axiom report](evidence/FinalRootMixed.log), and [replay notes and archive manifest](REPLAY.md). These are evidence from the local modular proof, **not a fresh full replay from this repository**. The [source replay bundle](replay/manifest.json) includes the required numerical certificates and scripts without compiled caches.
 
 ## Quick independent check
 
@@ -34,6 +34,6 @@ The script independently computes all 256 pattern counts for the two pairs and c
 
 ## Scope and release boundary
 
-The complete local source, numeric certificates and logs are retained, but the large full replay bundle is not yet included in this draft. A reviewer cannot reconstruct the entire classification from these files alone. The public release should not be marked reproducible until those exact sources and certificates are available and audited from a fresh checkout. The modular local verification exceeds the single-file checker restrictions on Left to Solve. No Left to Solve proof submission or acceptance is claimed here.
+The source-only replay bundle is included in this directory, split into compressed pieces for reliable transfer. Its archives have been reconstructed and checked against size, SHA-256, CRC, and the included source/geometry manifests. A new end-to-end Lean replay from this public package remains to be performed; the recorded successful execution was the original modular local proof. The modular local verification exceeds the single-file checker restrictions on Left to Solve. No Left to Solve proof submission or acceptance is claimed here.
 
 AI-assisted research. The mathematical result is stated with its exact scope, prior work acknowledged, and submission/reproduction limitations visible.

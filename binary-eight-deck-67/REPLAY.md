@@ -1,8 +1,8 @@
 # Verification and replay plan
 
-This draft records the completed local proof and its reproducibility contract. The exact source archives listed below are retained but are not attached to this draft; the current repository checkout alone cannot replay the full theorem.
+This snapshot records the completed local proof and includes a source-only replay bundle. Compiled caches and private cache references are omitted. The [manifest](replay/manifest.json) specifies each compressed archive and part. Reconstruct and verify them using `python3 binary-eight-deck-67/replay/reconstruct.py --output p0063-replay` from the repository root, or use `--verify-only` for an integrity check without extraction.
 
-## Required inputs
+## Original private archive provenance
 
 | Original archive | Bytes | SHA-256 |
 |---|---:|---|
@@ -19,6 +19,6 @@ The coverage archive includes the source replay loop and original registry, clas
 - Python 3 with NumPy; C++20 compiler; Bash.
 - Roughly 10 GB memory, with ample disk for modular artifacts.
 
-For full source replay, extract the three archives into the same isolated directory beside the pinned Lean toolchain and Mathlib checkout. Follow `union/STEP1.md`, then `union/README-Step2.md`, then `root/COMPLETE-LOCAL.md`. The local verification used generated numerical certificates, checked by Lean's kernel, not a trust assumption that the external programs are correct. The final mixed-import runner loaded compiled dependencies at trust level zero before elaborating the ordinary theorem. Loading used IO; the theorem's recorded axiom report contains only Lean's standard axioms. This is not a one-file Left to Solve certificate.
+For full source replay, reconstruct the bundle into one fresh directory using the command above. Install the pinned Lean toolchain as `lean-4.33.1-linux` and Mathlib checkout as `mathlib4` beside `union`, `root`, and `global-pilot`. Follow `union/STEP1.md`, then `union/README-Step2.md`, then `root/COMPLETE-LOCAL.md`. The local verification used generated numerical certificates, checked by Lean's kernel, not a trust assumption that the external programs are correct. The final mixed-import runner loaded compiled dependencies at trust level zero before elaborating the ordinary theorem. Loading used IO; the theorem's recorded axiom report contains only Lean's standard axioms. This is not a one-file Left to Solve certificate.
 
-The original logs show the completed modular checks and the exact final theorem, but this draft's quick check does not reproduce them. Before marking the snapshot ready for release, add the required source/data inputs (or a supported public archive with a manifest), audit them for privacy and licenses, and perform an independent clean replay.
+The original logs show the completed modular checks and the exact final theorem, but the quick check does not reproduce them. The included source-only archives were reconstructed successfully, their overall and per-part SHA-256 values and ZIP CRCs checked, and the included source and Geometry manifests passed in the reconstructed directory. The source-only public package has not yet been run through a full fresh Lean replay end-to-end. Do not confuse the archive checks with mathematical verification.

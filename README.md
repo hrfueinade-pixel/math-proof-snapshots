@@ -26,7 +26,7 @@ Each row links to the full statement, source, and limitations. Verification labe
 
 | Result | Scope | Verification |
 | --- | --- | --- |
-| [Binary 8-deck collisions](binary-eight-deck-67/README.md) | Exact classification at length 67 | **Draft: complete local Lean proof; full public replay bundle pending** |
+| [Binary 8-deck collisions](binary-eight-deck-67/README.md) | Exact classification at length 67 | **Lean (complete local proof); source replay bundle included; fresh replay pending** |
 
 ### Quantitative group testing
 
