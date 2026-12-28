@@ -1,0 +1,23 @@
+claims419.qcache: OK
+paircaps-dec25.tsv: OK
+triplecaps-verified-dec25.tsv: OK
+fourcut_data.h: OK
+fourcut_check.h: OK
+(6, 2, 2, 1) 222 222
+(6, 3, 2) 1302 282
+(5, 3, 2, 1) 3841 3841
+(5, 3, 3) 919 129
+(4, 4, 3) 1237 167
+(7, 3, 1) 2 2
+(6, 3, 1, 1) 687 687
+(6, 4, 1) 497 124
+(5, 2, 2, 2) 408 408
+(5, 4, 2) 2636 268
+(4, 3, 3, 1) 2200 2200
+(5, 4, 1, 1) 2354 2354
+(4, 4, 2, 1) 2277 2277
+(4, 3, 2, 2) 2165 2165
+(5, 5, 1) 15 15
+PASS representatives 15141 mixed children 25907
+PASS root openings 72 {'basic': 772517, 'residual': 25907, 'inherited': 6278} unresolved residuals 0
+PASS excluded 407
