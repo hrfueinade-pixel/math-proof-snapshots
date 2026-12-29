@@ -16,6 +16,7 @@ python3 scripts/check_catalog.py
 case "$mode" in
   docs) ;;
   quick)
+    run quantum-code-36-17 python3 verify.py
     run sum-intersection python3 verify.py
     run sum-intersection/structural-anchors node five-anchor-check.js
     run sum-intersection/structural-anchors node three-intersection-check.js
