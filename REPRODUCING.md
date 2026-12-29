@@ -31,6 +31,7 @@ Run these commands from the repository root, in separate shells or as written wi
 
 | Contribution | Reproduction command |
 | --- | --- |
+| [Binary stabilizer code [[36,17,6]]](quantum-code-36-17/README.md) | `python3 quantum-code-36-17/verify.py` |
 | [Sum-intersection, finite maxima](sum-intersection/README.md) | `(cd sum-intersection && python3 verify.py && lean SumIntersecting14.lean && lean SumIntersecting15.lean && lean SumIntersecting16.lean)` |
 | [Sum-intersection, anchor restrictions](sum-intersection/structural-anchors/README.md) | `(cd sum-intersection/structural-anchors && node five-anchor-check.js && node three-intersection-check.js)` |
 | [Prime-square tilings](prime-square/README.md) | Follow the pinned Mathlib setup and four Lean commands in the linked README. |
