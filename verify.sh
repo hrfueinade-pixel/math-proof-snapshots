@@ -29,6 +29,8 @@ case "$mode" in
     run imark-223 python3 solve.py --check 1000000000000000000
     run toroidal-ku-uniform python3 verify.py
     run mckay-seven node verify.js
+    run mayhew-royle-asymptotic node verify.js
+    run mayhew-royle-asymptotic/nested-flags python3 verify.py
     ;;
   lean)
     version=$(lean --version)

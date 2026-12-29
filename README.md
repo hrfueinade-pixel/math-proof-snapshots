@@ -22,6 +22,7 @@ Each row links to the full statement, source, and limitations. Verification labe
 | [Finite width n−2 tiling cases](prime-square/verified-tiling/README.md) | Exact exclusions for n = 5, 7 and 9 | **Lean** |
 | [Two-fold toroidal line covers](toroidal-ku-uniform/README.md) | Exact minimum 2k + 2 for positive multiples of three | **Lean** |
 | [McKay quartic extremizers](mckay-seven/README.md) | Exact seven-vertex, three-element case | **Written + Lean components**; exact integer verifier |
+| [Mayhew–Royle asymptotic basis-count theorem](mayhew-royle-asymptotic/README.md) | All counts for sufficiently large smaller rank or corank, all sizes; finite cases unresolved | **Written + finite checks**; internally audited analytic proof |
 
 ### Finite reconstruction
 

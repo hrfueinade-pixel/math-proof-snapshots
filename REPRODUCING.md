@@ -49,6 +49,8 @@ Run these commands from the repository root, in separate shells or as written wi
 | [i-Mark, subtract 2 / divide 2 or 3](imark-223/README.md) | `(cd imark-223 && sh verify.sh)` |
 | [Toroidal line covers](toroidal-ku-uniform/README.md) | `(cd toroidal-ku-uniform && sh verify.sh)` |
 | [McKay extremizers](mckay-seven/README.md) | `(cd mckay-seven && node verify.js)`; follow the linked Mathlib setup for supplementary Lean proofs. |
+| [Mayhew–Royle asymptotic basis count](mayhew-royle-asymptotic/README.md) | `(cd mayhew-royle-asymptotic && node verify.js)` checks finite local identities only; the unbounded theorem is a written proof. |
+| [Mayhew–Royle nested evaluation flags](mayhew-royle-asymptotic/nested-flags/README.md) | `(cd mayhew-royle-asymptotic/nested-flags && python3 verify.py)` checks the stated finite rational rank and integer interval examples. |
 
 The standalone test of the three i-Mark modules uses their shared source layout in this repository. Keep the directory structure intact.
 
