@@ -24,6 +24,10 @@ The completed local development proceeds by an exact reduction to primitive sign
 
 See the [final theorem source excerpt](evidence/RootBody.lean.txt), [recorded axiom report](evidence/FinalRootMixed.log), and [replay notes and archive manifest](REPLAY.md). These are evidence from the local modular proof, **not a fresh full replay from this repository**. The [source replay bundle](replay/manifest.json) includes the required numerical certificates and scripts without compiled caches.
 
+## Common-residue test
+
+[The Lean lemma and reproducible test](residue-test/) show why splitting the search into sixteen residue classes did not reduce the workload. All 1,375 groups retained the same counts. The largest group exceeded the local memory budget, and the full proof remains outside the official checker limits.
+
 ## Quick independent check
 
 ```sh

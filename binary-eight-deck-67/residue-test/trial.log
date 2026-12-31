@@ -1,0 +1,34 @@
+COMMAND ['./trial']
+branch 0 factors 81870 252725 252725 88985
+c 0 shared routes 32 rectangles 64146 even records 10304046 odd records 11916355 max even group 972045 max odd group 1253927 hash matches 3660 exact first-moment masks 3660 seconds 2.21716
+branch 1 factors 9800 29440 29440 8656
+c 1 shared routes 118 rectangles 24285 even records 58498 odd records 42192 max even group 3304 max odd group 899 hash matches 1 exact first-moment masks 1 seconds 0.0064539
+branch 2 factors 74016 224795 224795 75969
+c 2 shared routes 64 rectangles 40607 even records 476322 odd records 308416 max even group 18980 max odd group 7991 hash matches 31 exact first-moment masks 31 seconds 0.0644583
+branch 3 factors 10154 27156 27156 7520
+c 3 shared routes 128 rectangles 23395 even records 49677 odd records 33040 max even group 2914 max odd group 891 hash matches 9 exact first-moment masks 9 seconds 0.00529073
+branch 4 factors 79604 242932 242932 83504
+c 4 shared routes 32 rectangles 65937 even records 9727011 odd records 10921068 max even group 940900 max odd group 895511 hash matches 2891 exact first-moment masks 2891 seconds 1.9396
+branch 5 factors 9620 27422 27422 7632
+c 5 shared routes 128 rectangles 24879 even records 54400 odd records 35224 max even group 3655 max odd group 937 hash matches 4 exact first-moment masks 4 seconds 0.00565086
+branch 6 factors 75664 228128 228128 77952
+c 6 shared routes 64 rectangles 41749 even records 509340 odd records 342694 max even group 21064 max odd group 8356 hash matches 45 exact first-moment masks 45 seconds 0.0598151
+branch 7 factors 10780 29224 29224 8548
+c 7 shared routes 123 rectangles 25322 even records 60473 odd records 41814 max even group 3307 max odd group 910 hash matches 3 exact first-moment masks 3 seconds 0.0066937
+branch 8 factors 80846 247582 247582 85890
+c 8 shared routes 32 rectangles 63843 even records 10019001 odd records 11360796 max even group 939030 max odd group 1184966 hash matches 3572 exact first-moment masks 3572 seconds 2.0638
+branch 9 factors 9896 29224 29224 8548
+c 9 shared routes 122 rectangles 24983 even records 59947 odd records 41501 max even group 3237 max odd group 910 hash matches 1 exact first-moment masks 1 seconds 0.00707691
+branch 10 factors 74512 228128 228128 77952
+c 10 shared routes 64 rectangles 41687 even records 501648 odd records 342694 max even group 19358 max odd group 8356 hash matches 35 exact first-moment masks 35 seconds 0.0611399
+branch 11 factors 10170 27422 27422 7632
+c 11 shared routes 126 rectangles 24284 even records 51480 odd records 34135 max even group 3046 max odd group 937 hash matches 1 exact first-moment masks 1 seconds 0.00555459
+branch 12 factors 79824 242932 242932 83504
+c 12 shared routes 32 rectangles 65893 even records 9752566 odd records 10921068 max even group 940253 max odd group 895511 hash matches 2839 exact first-moment masks 2839 seconds 1.96704
+branch 13 factors 9482 27156 27156 7520
+c 13 shared routes 128 rectangles 23898 even records 53793 odd records 33040 max even group 3492 max odd group 891 hash matches 9 exact first-moment masks 9 seconds 0.00522102
+branch 14 factors 74810 224795 224795 75969
+c 14 shared routes 64 rectangles 40725 even records 481974 odd records 308416 max even group 19893 max odd group 7991 hash matches 51 exact first-moment masks 51 seconds 0.0534523
+branch 15 factors 10984 29440 29440 8656
+c 15 shared routes 118 rectangles 24095 even records 54869 odd records 41602 max even group 3287 max odd group 899 hash matches 3 exact first-moment masks 3 seconds 0.00544224
+status 0 seconds 9.506 maxrss_KiB 63828

@@ -1,0 +1,5 @@
+COMMAND ['stdbuf', '-oL', 'lean-4.33.1-linux/bin/lean', '-j1', '-M7000', 'Common.lean']
+RSS 84 0
+RSS 72172 0
+'ResidueTrial.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+status 0 seconds 11.425 maxrss_KiB 6803984

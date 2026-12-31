@@ -1,0 +1,6 @@
+COMMAND ['lean-4.33.1-linux/bin/lean', '-j1', '-M7000', '../p0063/LegalClassCountHeavyProbe.lean']
+'LegalClassCountHeavyProbe.count0' depends on axioms: [propext]
+'LegalClassCountHeavyProbe.count1' depends on axioms: [propext]
+'LegalClassCountHeavyProbe.count2' depends on axioms: [propext]
+'LegalClassCountHeavyProbe.count3' depends on axioms: [propext]
+status 0 seconds 83.032 maxrss_KiB 3911044

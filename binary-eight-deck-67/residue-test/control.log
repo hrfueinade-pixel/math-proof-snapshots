@@ -1,0 +1,6 @@
+COMMAND ['stdbuf', '-oL', 'lean-4.33.1-linux/bin/lean', '-j1', '-M7000', 'Control.lean']
+RSS 84 0
+RSS 39632 0
+'actual' depends on axioms: [propext]
+'checkMultiplicity' depends on axioms: [propext]
+status 0 seconds 2.834 maxrss_KiB 1615256
