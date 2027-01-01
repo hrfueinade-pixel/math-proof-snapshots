@@ -23,6 +23,12 @@ Each row links to the full statement, source, and limitations. Verification labe
 | [Two-fold toroidal line covers](toroidal-ku-uniform/README.md) | Exact minimum 2k + 2 for positive multiples of three | **Lean** |
 | [McKay quartic extremizers](mckay-seven/README.md) | Exact seven-vertex, three-element case | **Written + Lean components**; exact integer verifier |
 
+### Quantum error correction
+
+| Result | Scope | Verification |
+| --- | --- | --- |
+| [Binary stabilizer code](quantum-code-36-17/README.md) | Explicit [[36,17,6]] code, not the [[36,18,6]] target | **Computer-assisted**; exact independent certificate |
+
 ### Finite reconstruction
 
 | Result | Scope | Verification |
